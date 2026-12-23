@@ -28,7 +28,7 @@
       menuEyebrow: "QUALCOSA DI BUONO", menuTitle: "Il menu",
       searchPlaceholder: "Cerca un piatto o un ingrediente", clearSearch: "Cancella la ricerca",
       footerLine: "Scegli con calma. Quando hai deciso, ci trovi qui.", footerOrderNote: "ORDINA A VOCE ALLO STAFF",
-      comingSoon: "Catalogo in aggiornamento", showDetails: "Ingredienti e dettagli", frozen: "Prodotto surgelato",
+      comingSoon: "Catalogo in aggiornamento", showDetails: "Ingredienti e dettagli", allergensLabel: "Allergeni", frozen: "Prodotto surgelato",
       spicy: "Piccante", noResults: "Nessun prodotto trovato.",
       selectOption: "Seleziona", detailsLabel: "Ingredienti",
       listItem: "Voce {name}", searchCount: "{count} risultati"
@@ -42,7 +42,7 @@
       menuEyebrow: "SOMETHING GOOD", menuTitle: "The menu",
       searchPlaceholder: "Search for a dish or ingredient", clearSearch: "Clear search",
       footerLine: "Take your time. When you’ve decided, we’re right here.", footerOrderNote: "ORDER WITH OUR STAFF",
-      comingSoon: "Catalog being updated", showDetails: "Ingredients and details", frozen: "Frozen product",
+      comingSoon: "Catalog being updated", showDetails: "Ingredients and details", allergensLabel: "Allergens", frozen: "Frozen product",
       spicy: "Spicy", noResults: "No products found.",
       selectOption: "Select", detailsLabel: "Ingredients",
       listItem: "Item {name}", searchCount: "{count} results"
@@ -104,6 +104,7 @@
   function itemMatches(item) {
     if (!query) return true;
     const searchable = [localized(item.name), item.name?.it, item.name?.en, localized(item.details), item.details?.it, item.details?.en,
+      localized(item.allergens), item.allergens?.it, item.allergens?.en,
       localized(item.choices?.label), item.choices?.label?.it, item.choices?.label?.en,
       localized(item.choices?.note), item.choices?.note?.it, item.choices?.note?.en,
       ...(item.choices?.options || []).flatMap((option) => [localized(option.label), option.label?.it, option.label?.en, localized(option.name), option.name?.it, option.name?.en])].filter(Boolean).join(" ");
@@ -128,7 +129,9 @@
   }
 
   function renderItem(item) {
-    const detail = item.details ? `<details class="item-details"><summary>${t("showDetails")}<span aria-hidden="true">+</span></summary><p><span class="details-label">${t("detailsLabel")}</span>${escapeHtml(localized(item.details))}</p></details>` : "";
+    const ingredients = item.details ? `<p class="item-ingredients"><span class="details-label">${t("detailsLabel")}</span>${escapeHtml(localized(item.details))}</p>` : "";
+    const allergens = item.allergens ? `<p class="item-allergens"><span class="details-label">${t("allergensLabel")}</span>${escapeHtml(localized(item.allergens))}</p>` : "";
+    const detail = item.details || item.allergens ? `<details class="item-details"><summary>${t("showDetails")}<span aria-hidden="true">+</span></summary>${ingredients}${allergens}</details>` : "";
     const badges = [item.spicy ? `<span class="item-badge badge-spicy"><span aria-hidden="true">♨</span>${t("spicy")}</span>` : "", item.frozen ? `<span class="item-badge badge-frozen"><span aria-hidden="true">❄</span>${t("frozen")}</span>` : ""].filter(Boolean).join("");
     let choice = "";
     if (item.choices?.options?.length) {
