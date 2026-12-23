@@ -48,31 +48,97 @@ const cocktail = (id, name, price = 5.00, details, choices) => ({
 window.GreenPubCatalog.extensions.push({
   owner: "cocktail",
   items: [
-    cocktail("americano", "Americano"),
-    cocktail("negroni", "Negroni"),
-    cocktail("negroni-sbagliato", "Negroni sbagliato"),
-    cocktail("cuba-libre", "Cuba Libre"),
-    cocktail("long-island", "Long Island"),
-    cocktail("japanese-ice-tea", "Japanese Ice Tea"),
-    cocktail("margarita", "Margarita"),
-    cocktail("mojito", "Mojito"),
-    cocktail("moscow-mule", "Moscow Mule"),
-    cocktail("sex-on-the-beach", "Sex on the beach"),
-    cocktail("caipiroska", "Caipiroska"),
-    cocktail("caipirinha", "Caipirinha"),
-    cocktail("black-russian", "Black Russian"),
-    cocktail("jack-and-cola", "Jack&Cola"),
-    cocktail("whiskey-sour", "Whiskey Sour"),
-    cocktail("gin-tonic-base", "Gin Tonic Base", 5.00, undefined, ginChoice),
-    cocktail("gin-lemon-base", "Gin Lemon Base", 5.00, undefined, ginChoice),
-    cocktail("aperol-spritz", "Aperol Spritz"),
-    cocktail("campari-spritz", "Campari Spritz"),
-    cocktail("hugo-spritz", "Hugo Spritz"),
-    cocktail("vodka-tonic", "Vodka Tonic", 5.00, undefined, vodkaChoice),
-    cocktail("vodka-lemon", "Vodka Lemon", 5.00, undefined, vodkaChoice),
+    cocktail("americano", "Americano", 5.00, {
+      it: "Campari, vermouth rosso, soda",
+      en: "Campari, sweet red vermouth, soda water"
+    }),
+    cocktail("negroni", "Negroni", 5.00, {
+      it: "Gin, Campari, vermouth rosso",
+      en: "Gin, Campari, sweet red vermouth"
+    }),
+    cocktail("negroni-sbagliato", "Negroni sbagliato", 5.00, {
+      it: "Campari, vermouth rosso, prosecco",
+      en: "Campari, sweet red vermouth, prosecco"
+    }),
+    cocktail("cuba-libre", "Cuba Libre", 5.00, {
+      it: "Rum bianco, cola, succo di lime",
+      en: "White rum, cola, lime juice"
+    }),
+    cocktail("long-island", "Long Island", 5.00, {
+      it: "Vodka, tequila, rum bianco, gin, Cointreau, succo di limone, sciroppo di zucchero, cola",
+      en: "Vodka, tequila, white rum, gin, Cointreau, lemon juice, sugar syrup, cola"
+    }),
+    cocktail("japanese-ice-tea", "Japanese Ice Tea", 5.00, {
+      it: "Vodka, gin, rum bianco, Midori, succo di limone, soda al limone",
+      en: "Vodka, gin, white rum, Midori, lemon juice, lemon soda"
+    }),
+    cocktail("margarita", "Margarita", 5.00, {
+      it: "Tequila, triple sec, succo di lime",
+      en: "Tequila, triple sec, lime juice"
+    }),
+    cocktail("mojito", "Mojito", 5.00, {
+      it: "Rum bianco, lime, menta, zucchero di canna, soda",
+      en: "White rum, lime, mint, cane sugar, soda water"
+    }),
+    cocktail("moscow-mule", "Moscow Mule", 5.00, {
+      it: "Vodka, ginger beer, succo di lime",
+      en: "Vodka, ginger beer, lime juice"
+    }),
+    cocktail("sex-on-the-beach", "Sex on the beach", 5.00, {
+      it: "Vodka, liquore alla pesca, succo d'arancia, succo di mirtillo rosso",
+      en: "Vodka, peach schnapps, orange juice, cranberry juice"
+    }),
+    cocktail("caipiroska", "Caipiroska", 5.00, {
+      it: "Vodka, lime, zucchero di canna",
+      en: "Vodka, lime, cane sugar"
+    }),
+    cocktail("caipirinha", "Caipirinha", 5.00, {
+      it: "Cachaça, lime, zucchero di canna",
+      en: "Cachaça, lime, cane sugar"
+    }),
+    cocktail("black-russian", "Black Russian", 5.00, {
+      it: "Vodka, liquore al caffè",
+      en: "Vodka, coffee liqueur"
+    }),
+    cocktail("jack-and-cola", "Jack&Cola", 5.00, {
+      it: "Jack Daniel's, cola",
+      en: "Jack Daniel's, cola"
+    }),
+    cocktail("whiskey-sour", "Whiskey Sour", 5.00, {
+      it: "Bourbon, succo di limone, sciroppo di zucchero, albume (facoltativo)",
+      en: "Bourbon, lemon juice, sugar syrup, egg white (optional)"
+    }),
+    cocktail("gin-tonic-base", "Gin Tonic Base", 5.00, {
+      it: "Gin (a scelta), acqua tonica, limone o lime",
+      en: "Gin (your choice), tonic water, lemon or lime"
+    }, ginChoice),
+    cocktail("gin-lemon-base", "Gin Lemon Base", 5.00, {
+      it: "Gin (a scelta), soda al limone",
+      en: "Gin (your choice), lemon soda"
+    }, ginChoice),
+    cocktail("aperol-spritz", "Aperol Spritz", 5.00, {
+      it: "Prosecco, Aperol, soda, arancia",
+      en: "Prosecco, Aperol, soda water, orange"
+    }),
+    cocktail("campari-spritz", "Campari Spritz", 5.00, {
+      it: "Prosecco, Campari, soda, arancia",
+      en: "Prosecco, Campari, soda water, orange"
+    }),
+    cocktail("hugo-spritz", "Hugo Spritz", 5.00, {
+      it: "Prosecco, sciroppo di fiori di sambuco, soda, menta, lime",
+      en: "Prosecco, elderflower syrup, soda water, mint, lime"
+    }),
+    cocktail("vodka-tonic", "Vodka Tonic", 5.00, {
+      it: "Vodka (a scelta), acqua tonica, limone o lime",
+      en: "Vodka (your choice), tonic water, lemon or lime"
+    }, vodkaChoice),
+    cocktail("vodka-lemon", "Vodka Lemon", 5.00, {
+      it: "Vodka (a scelta), soda al limone",
+      en: "Vodka (your choice), lemon soda"
+    }, vodkaChoice),
     cocktail("paci-cocktail", "PACI COCKTAIL", 6.00, {
-      it: "Gin, vodka red bull",
-      en: "Gin, vodka and Red Bull"
+      it: "Gin, vodka, Red Bull",
+      en: "Gin, vodka, Red Bull"
     })
   ]
 });
