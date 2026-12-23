@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13372b" />
+    <meta name="description" content="Scopri il menu interattivo del Green Pub." />
+    <title>Green Pub — Menu</title>
+    <link rel="preload" as="image" href="welcome-bottle.jpg" />
+    <link rel="stylesheet" href="styles.css?v=welcome-bottle-2" />
+  </head>
+  <body>
+    <div class="welcome-splash" id="welcome-splash" aria-hidden="true">
+      <img class="welcome-splash__backdrop" src="welcome-bottle.jpg" alt="" />
+      <img class="welcome-splash__poster" src="welcome-bottle.jpg" alt="" fetchpriority="high" />
+      <span class="welcome-splash__scrim" aria-hidden="true"></span>
+      <div class="welcome-splash__content">
+        <p class="welcome-splash__eyebrow">
+          <span class="welcome-splash__diamond" aria-hidden="true">◆</span>
+          <span>BENVENUTI AL</span>
+          <span class="welcome-splash__diamond" aria-hidden="true">◆</span>
+        </p>
+        <div class="welcome-splash__emblem-slot">
+          <span class="welcome-splash__shadow" aria-hidden="true"></span>
+          <span class="welcome-splash__coin" aria-hidden="true">
+            <img class="welcome-splash__emblem" src="welcome-emblem.png" alt="" />
+            <img class="welcome-splash__emblem welcome-splash__emblem--back" src="welcome-emblem.png" alt="" />
+          </span>
+        </div>
+        <p class="welcome-splash__categories">COCKTAILS · PANINI · STUZZICHINI</p>
+        <span class="welcome-splash__ornament" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 5c-2.6 0-4.4 1.8-4.4 4.1 0 1.4.7 2.8 1.7 3.7h5.4c1-.9 1.7-2.3 1.7-3.7C22.4 6.8 20.6 5 18 5Zm-2.5 2.1h5m-5.6 2h6.2m-6.3 5.2c0 2.5 1.4 4.6 3.2 5.4 1.8-.8 3.2-2.9 3.2-5.4h-6.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M18 19.7v10.8m0-5.4c-3.8-.5-7.4-2.8-9.5-6.6 3.5.3 6.8 1.7 9.5 4.2m0 2.4c3.8-.5 7.4-2.8 9.5-6.6-3.5.3-6.8 1.7-9.5 4.2m-6.5 4.9c2-.4 4.3-1.4 6.5-3m6.5 3c-2-.4-4.3-1.4-6.5-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="welcome-splash__footer">
+          <p class="welcome-splash__menu-label">IL NOSTRO MENÙ</p>
+          <span class="welcome-splash__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p class="welcome-splash__loading">CARICAMENTO...</p>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="#inizio" aria-label="Green Pub, torna all'inizio">
+        <span class="brand-mark-wrap"><img class="brand-mark" src="IMG_4272.png" alt="" /></span>
+        <span class="brand-copy"><strong>GREEN PUB</strong><small data-i18n="brandTagline">PUB · FOOD · DRINKS</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="language-label" data-i18n="languageLabel">Lingua</span>
+        <div class="language-switch" role="group" aria-label="Seleziona la lingua">
+          <button type="button" class="language-button is-active" data-language="it" aria-pressed="true">IT</button>
+          <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inizio">
+      <section class="hero page-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">IL MENU, A MODO TUO</span></p>
+          <h1 id="hero-title"><span data-i18n="heroTitleLine1">Vivi il gusto.</span><br /><em data-i18n="heroTitleLine2">Assapora il momento.</em></h1>
+          <p class="hero-intro" data-i18n="heroIntro">Dai un’occhiata, trova il tuo preferito e scopri cosa c’è dentro. Per ordinare, basta dirlo al nostro staff.</p>
+          <a class="text-link" href="#categorie"><span data-i18n="exploreMenu">Esplora il menu</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-badge" aria-hidden="true"><span data-i18n="established">DAL 1991</span><strong>GP</strong><span>GOOD TIMES · GOOD TASTE</span></div>
+        <div class="hero-footnote"><span>01 — 12</span><span data-i18n="heroFootnote">IL TUO PIATTO PREFERITO È QUI</span></div>
+      </section>
+
+      <section class="category-overview page-shell" id="categorie" aria-labelledby="categories-title">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="overviewEyebrow">SCEGLI DA DOVE COMINCIARE</span></p><h2 id="categories-title" data-i18n="categoriesTitle">Le nostre proposte</h2></div><span class="section-count" id="category-count">01 / 12</span></div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <section class="menu-area" id="menu" aria-labelledby="menu-title">
+        <div class="menu-intro page-shell">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="menuEyebrow">QUALCOSA DI BUONO</span></p><h2 id="menu-title" data-i18n="menuTitle">Il menu</h2></div>
+          <label class="search-box" for="menu-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="menu-search" type="text" inputmode="search" enterkeyhint="search" role="searchbox" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Cerca un piatto o un ingrediente" /><button type="button" id="clear-search" class="clear-search" aria-label="Cancella la ricerca" hidden>×</button></label>
+        </div>
+        <nav class="category-nav" aria-label="Navigazione categorie"><div class="category-nav-inner" id="category-nav"></div></nav>
+        <div class="search-status page-shell" id="search-status" aria-live="polite"></div>
+        <div class="menu-sections page-shell" id="menu-sections"></div>
+      </section>
+    </main>
+
+    <div id="sushi-promo-root" data-promo-root></div>
+
+    <footer class="site-footer"><div class="footer-inner page-shell"><div class="footer-brand"><span class="footer-star">✳</span><span>GREEN PUB</span></div><p data-i18n="footerLine">Scegli con calma. Quando hai deciso, ci trovi qui.</p><span class="footer-note" data-i18n="footerOrderNote">ORDINA A VOCE ALLO STAFF</span></div></footer>
+
+    <script src="menu-data.js"></script>
+    <script src="food-data.js"></script>
+    <script src="beverage-data.js"></script>
+    <script src="cocktail-data.js"></script>
+    <script src="app.js"></script>
+    <script src="sushi-promo.js?v=welcome-sequence-4"></script>
+    <script>
+      const welcomeSplash = document.querySelector("#welcome-splash");
+      Promise.all(Array.from(welcomeSplash.querySelectorAll("img"), (image) => image.decode().catch(() => undefined))).then(() => {
+        window.setTimeout(() => welcomeSplash.classList.add("is-logo-spinning"), 350);
+      });
+
+      window.setTimeout(() => {
+        const splash = welcomeSplash;
+        if (!splash) return;
+        const finishSplash = () => {
+          if (!splash.isConnected) return;
+          splash.remove();
+          window.dispatchEvent(new Event("greenpub:welcome-finished"));
+        };
+        splash.addEventListener("transitionend", finishSplash, { once: true });
+        splash.classList.add("is-fading");
+        window.setTimeout(finishSplash, 1100);
+      }, 3000);
+    </script>
+  </body>
+</html>
