@@ -1,4 +1,14 @@
 (() => {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  const resetScroll = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  resetScroll();
+  window.addEventListener("pagehide", resetScroll);
+  window.addEventListener("pageshow", () => {
+    resetScroll();
+    window.requestAnimationFrame(resetScroll);
+  });
+  window.addEventListener("load", resetScroll);
   const catalog = window.GreenPubCatalog;
   const ui = {
     categoryGrid: document.querySelector("#category-grid"),
