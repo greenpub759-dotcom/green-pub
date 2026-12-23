@@ -20,7 +20,7 @@
       footerLine: "Scegli con calma. Quando hai deciso, ci trovi qui.", footerOrderNote: "ORDINA A VOCE ALLO STAFF",
       comingSoon: "Catalogo in aggiornamento", showDetails: "Ingredienti e dettagli", frozen: "Prodotto surgelato",
       spicy: "Piccante", noResults: "Nessun prodotto trovato.",
-      selectOption: "Seleziona", detailsLabel: "Ingredienti",
+      selectOption: "Seleziona", priceNote: "Prezzi indicativi e provvisori.", detailsLabel: "Ingredienti",
       listItem: "Voce {name}", searchCount: "{count} risultati"
     },
     en: {
@@ -34,7 +34,7 @@
       footerLine: "Take your time. When you’ve decided, we’re right here.", footerOrderNote: "ORDER WITH OUR STAFF",
       comingSoon: "Catalog being updated", showDetails: "Ingredients and details", frozen: "Frozen product",
       spicy: "Spicy", noResults: "No products found.",
-      selectOption: "Select", detailsLabel: "Ingredients",
+      selectOption: "Select", priceNote: "Prices are provisional.", detailsLabel: "Ingredients",
       listItem: "Item {name}", searchCount: "{count} results"
     }
   };
@@ -139,7 +139,7 @@
     ui.sections.innerHTML = visibleCategories.map((category) => {
       const categoryIndex = categories.findIndex((entry) => entry.id === category.id);
       const categoryItems = matches.filter((item) => item.category === category.id);
-      return `<section class="menu-section" id="section-${escapeHtml(category.id)}" aria-labelledby="title-${escapeHtml(category.id)}"><div class="menu-section-heading"><div><span class="section-kicker">${String(categoryIndex + 1).padStart(2, "0")} / ${String(categories.length).padStart(2, "0")}</span><h2 id="title-${escapeHtml(category.id)}">${escapeHtml(localized(category.name))}</h2></div></div><div class="menu-card-grid">${categoryItems.map(renderItem).join("")}</div></section>`;
+      return `<section class="menu-section" id="section-${escapeHtml(category.id)}" aria-labelledby="title-${escapeHtml(category.id)}"><div class="menu-section-heading"><div><span class="section-kicker">${String(categoryIndex + 1).padStart(2, "0")} / ${String(categories.length).padStart(2, "0")}</span><h2 id="title-${escapeHtml(category.id)}">${escapeHtml(localized(category.name))}</h2></div><p>${t("priceNote")}</p></div><div class="menu-card-grid">${categoryItems.map(renderItem).join("")}</div></section>`;
     }).join("");
     ui.status.textContent = query ? (matches.length ? resultMessage(matches.length) : t("noResults")) : "";
     ui.clear.hidden = !query;
