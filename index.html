@@ -56,6 +56,7 @@
     </header>
 
     <main id="inizio">
+      <div class="top-photo" aria-hidden="true"></div>
       <section class="hero page-shell" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">IL MENU, A MODO TUO</span></p>
@@ -78,8 +79,10 @@
           <label class="search-box" for="menu-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="menu-search" type="text" inputmode="search" enterkeyhint="search" role="searchbox" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Cerca un piatto o un ingrediente" /><button type="button" id="clear-search" class="clear-search" aria-label="Cancella la ricerca" hidden>×</button></label>
         </div>
         <nav class="category-nav" aria-label="Navigazione categorie"><div class="category-nav-inner" id="category-nav"></div></nav>
-        <div class="search-status page-shell" id="search-status" aria-live="polite"></div>
-        <div class="menu-sections page-shell" id="menu-sections"></div>
+        <div class="menu-body">
+          <div class="search-status page-shell" id="search-status" aria-live="polite"></div>
+          <div class="menu-sections page-shell" id="menu-sections"></div>
+        </div>
       </section>
     </main>
 
